@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style media="print">@page{size:A4;margin:15mm;} head,header{display:none!important;}</style>
+<title>Final Settlement — مخالصة نهائية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --border: #e2dfd6;
+    --border-strong: #c8c4ba;
+    --text: #1a1916;
+    --text-muted: #6b6860;
+    --text-light: #9c9a94;
+    --accent: #2c5282;
+    --accent-light: #ebf0f8;
+    --danger: #c53030;
+    --success: #276749;
+    --font: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .page-header p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .print-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: opacity 0.15s;
+  }
+  .print-btn:hover { opacity: 0.88; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* ── LOGO UPLOAD ── */
+  .logo-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-preview {
+    width: 90px;
+    height: 90px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    background: var(--bg);
+  }
+  .logo-preview:hover { border-color: var(--accent); }
+  .logo-preview img { width: 100%; height: 100%; object-fit: contain; }
+  .logo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-light);
+    font-size: 11px;
+    text-align: center;
+  }
+  .logo-placeholder svg { opacity: 0.4; }
+  .logo-info h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .logo-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .logo-upload-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-family: var(--font);
+    color: var(--text);
+    cursor: pointer;
+    background: var(--bg);
+    transition: background 0.15s;
+  }
+  .logo-upload-btn:hover { background: var(--border); }
+  #logoInput { display: none; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title span { font-size: 11px; font-weight: 400; color: var(--text-light); }
+
+  /* ── FORM FIELDS ── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .field label span { display: block; font-size: 10px; color: var(--text-light); font-weight: 400; }
+  .field input, .field select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.1);
+  }
+  .field input::placeholder { color: var(--text-light); }
+  .field textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s;
+    width: 100%;
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.1);
+  }
+  .field textarea::placeholder { color: var(--text-light); }
+
+
+  /* ── SALARY TABLE ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  table.items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.items th {
+    background: var(--bg);
+    padding: 9px 12px;
+    text-align: right;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.items th:first-child { border-radius: var(--radius) 0 0 0; }
+  table.items th:last-child { border-radius: 0 var(--radius) 0 0; width: 36px; }
+  table.items td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  table.items td input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    padding: 4px 4px;
+  }
+  table.items td input:focus { outline: 1px solid var(--accent); border-radius: 4px; }
+  table.items td input::placeholder { color: var(--text-light); }
+  table.items tfoot td {
+    font-weight: 600;
+    font-size: 13px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 10px 12px;
+  }
+  .remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 16px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.15s;
+    line-height: 1;
+  }
+  .remove-btn:hover { color: var(--danger); background: #fff5f5; }
+  .add-row-btn {
+    background: none;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 7px 14px;
+    font-family: var(--font);
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .add-row-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── NET BOX ── */
+  .net-box {
+    background: var(--accent);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .net-box .label { font-size: 13px; opacity: 0.85; }
+  .net-box .label strong { display: block; font-size: 15px; opacity: 1; font-weight: 600; }
+  .net-box .amount { font-size: 28px; font-weight: 300; letter-spacing: -0.5px; }
+
+  /* ════════════════════════════════════════
+     PRINT STYLES
+  ════════════════════════════════════════ */
+  @media print {
+    body { background: white; }
+    .page-header, .logo-section, .container,
+    .add-row-btn, .remove-btn, .print-btn { display: none !important; }
+    .print-doc { display: block !important; }
+    .print-doc * { visibility: visible; }
+  }
+  .print-doc { display: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .grid, .grid-3 { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+    .page-header { padding: 14px 16px; }
+    .container { padding: 16px 12px 40px; }
+    .card { padding: 18px; }
+    .net-box .amount { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ STICKY HEADER ════ -->
+<header class="page-header">
+  <div>
+    <select id="settlement_type" style="font-family:var(--font);font-size:15px;font-weight:600;color:var(--text);background:transparent;border:none;cursor:pointer;padding:0;outline:none;direction:rtl;">
+      <option value="final">مخالصة / تسوية نهائية</option>
+      <option value="leave">مخالصة / تسوية إجازة</option>
+    </select>
+    <p id="header-company-name" style="color:var(--text-muted);font-size:12px;margin-top:2px;">—</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button onclick="openCodeEditor()" style="font-family:var(--font);font-size:12px;font-weight:500;padding:8px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer;white-space:nowrap;">⌨ تعديل الكود</button>
+    <button class="print-btn" onclick="exportPDF()" style="background:#dc2626;white-space:nowrap;">📄 PDF</button>
+  </div>
+</header>
+
+<!-- ════ FORM ════ -->
+<div class="container">
+
+  <!-- Logo Upload -->
+  <div class="logo-section">
+    <div class="logo-preview" onclick="document.getElementById('logoInput').click()" id="logoPrev">
+      <div class="logo-placeholder">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>شعار الشركة<br>Company Logo</span>
+      </div>
+    </div>
+    <input type="file" id="logoInput" accept="image/*" onchange="loadLogo(event)">
+    <div class="logo-info" style="flex:1;">
+      <h3>بيانات الشركة / Company Details</h3>
+      <p style="margin-bottom:10px;">تظهر في رأس المخالصة عند الطباعة / Appears in the settlement header</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <div class="field">
+          <label>اسم الشركة <span>Company Name</span></label>
+          <input id="company_name" placeholder="اكتب اسم الشركة هنا" oninput="document.getElementById('header-company-name').textContent = this.value || '—'">
+        </div>
+        <div class="field">
+          <label>العنوان <span>Address</span></label>
+          <input id="company_address" placeholder="اكتب عنوان الشركة هنا">
+        </div>
+        <div class="field">
+          <label>رقم السجل التجاري <span>CR Number</span></label>
+          <input id="company_cr" placeholder="اكتب رقم السجل التجاري">
+        </div>
+        <div class="field">
+          <label>رقم الهاتف <span>Phone</span></label>
+          <input id="company_phone" placeholder="اكتب رقم الهاتف">
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني <span>Email</span></label>
+          <input id="company_email" placeholder="اكتب البريد الإلكتروني">
+        </div>
+        <div class="field">
+          <label>الموقع الإلكتروني <span>Website</span></label>
+          <input id="company_website" placeholder="www.company.com">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Info -->
+  <div class="card">
+    <div class="card-title">بيانات الموظف <span>Employee Information</span></div>
+    <div class="grid">
+      <div class="field">
+        <label>رقم الموظف <span>Employee ID</span></label>
+        <input id="emp_id" placeholder="اكتب الرقم الوظيفي هنا">
+      </div>
+      <div class="field">
+        <label>اسم الموظف <span>Employee Name</span></label>
+        <input id="emp_name" placeholder="اكتب اسم الموظف هنا">
+      </div>
+      <div class="field">
+        <label>المسمى الوظيفي <span>Job Title</span></label>
+        <input id="job_title" placeholder="اكتب المسمى الوظيفي هنا">
+      </div>
+      <div class="field">
+        <label>القسم <span>Department</span></label>
+        <input id="dept" placeholder="اكتب اسم القسم هنا">
+      </div>
+      <div class="field">
+        <label>الموقع <span>Location</span></label>
+        <input id="location" placeholder="اكتب الموقع هنا">
+      </div>
+      <div class="field">
+        <label>الهوية / الإقامة <span>National ID / Iqama</span></label>
+        <input id="national_id" placeholder="اكتب رقم الهوية أو الإقامة هنا">
+      </div>
+      <div class="field">
+        <label>تاريخ الالتحاق <span>Joining Date</span></label>
+        <input id="join_date" type="date" oninput="recalc();updateDuration()">
+      </div>
+      <div class="field">
+        <label>آخر يوم عمل <span>Last Working Day</span></label>
+        <input id="last_day" type="date" oninput="recalc();updateDuration()">
+      </div>
+      <div class="field full" id="duration_display" style="display:none;">
+        <div style="background:var(--accent-light);border:1px solid #c3d4ed;border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--accent);font-weight:500;">
+          مدة الخدمة: <span id="duration_text"></span>
+        </div>
+      </div>
+      <div class="field full">
+        <label>سبب إنهاء الخدمة <span>End of Service Reason</span></label>
+        <select id="end_reason" style="padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:13px;color:var(--text);background:var(--surface);width:100%;">
+          <option value="">-- اختر سبب إنهاء الخدمة --</option>
+          <option>إنهاء العقد أو باتفاق الطرفين على إنهاء العقد</option>
+          <option>فسخ العقد من قِبل صاحب العمل</option>
+          <option>فسخ العقد من قِبل صاحب العمل لحالة في المادة 80</option>
+          <option>ترك العامل العمل نتيجة لقوة قاهرة</option>
+          <option>إنهاء العاملة عقد العمل خلال 6 أشهر من الزواج أو خلال 3 أشهر من الوضع</option>
+          <option>ترك العامل، العمل لأحد الأسباب الواردة في المادة 81</option>
+          <option>فسخ العقد من قِبل العامل لغير الحالات الواردة في المادة 81</option>
+          <option>استقالة الموظف</option>
+          <option>وفاة الموظف بموجب المادة 79 من قانون العمل</option>
+          <option>إنهاء عقد بموجب فترة التجربة بموجب المادة 53 من قانون العمل</option>
+          <option>عجز العامل عن العمل (عجز مهني) بموجب المادة 79 من قانون العمل</option>
+          <option>عجز العامل عن العمل (عجز غير مهني) بموجب المادة 79 من قانون العمل</option>
+          <option>إنهاء العقد من أحد الطرفين لسبب غير مشروع و لم يتضمن العقد تعويضاً محدداً بموجب المادة 77 من قانون العمل</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>السبب الثانوي <span>Secondary Reason</span></label>
+        <input id="end_reason2" placeholder="اكتب السبب الثانوي هنا (اختياري)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank Info -->
+  <div class="card">
+    <div class="card-title">بيانات البنك <span>Bank Information</span></div>
+    <div class="grid">
+      <div class="field">
+        <label>اسم البنك <span>Bank Name</span></label>
+        <input id="bank_name" placeholder="اكتب اسم البنك هنا">
+      </div>
+      <div class="field">
+        <label>رقم الإيبان <span>IBAN</span></label>
+        <input id="iban" placeholder="اكتب رقم الإيبان هنا">
+      </div>
+      <div class="field">
+        <label>طريقة الدفع <span>Payment Type</span></label>
+        <select id="payment_type" style="padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:13px;color:var(--text);background:var(--surface);width:100%;">
+          <option value="">-- اختر طريقة الدفع --</option>
+          <option>حوالة بنكية / Bank Transfer</option>
+          <option>نقداً / Cash</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Salary -->
+  <div class="card">
+    <div class="card-title">معلومات الراتب <span>Salary Info</span></div>
+    <div class="grid">
+      <div class="field">
+        <label>الراتب الأساسي (SAR) <span>Basic Salary</span></label>
+        <input id="basic_salary" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>بدل السكن (SAR) <span>Housing Allowance</span></label>
+        <input id="housing" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>بدل المواصلات (SAR) <span>Transportation Allowance</span></label>
+        <input id="transport" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>بدلات أخرى (SAR) <span>Other Allowances</span></label>
+        <input id="other_allow" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>بدل الإعاشة (SAR) <span>Food Allowance</span></label>
+        <input id="food_allow" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>بدل التكليف (SAR) <span>Assignment Allowance</span></label>
+        <input id="assignment_allow" type="number" step="0.01" placeholder="0.00" oninput="recalc();calcLeave()">
+      </div>
+      <div class="field">
+        <label>إجمالي الراتب (SAR) <span>Total Salary</span></label>
+        <input id="total_salary_display" type="text" readonly style="background:var(--accent-light);color:var(--accent);font-weight:600;cursor:default;" placeholder="0.00">
+      </div>
+    </div>
+  </div>
+
+  <!-- EOSB -->
+  <div class="card">
+    <div class="card-title">مكافأة نهاية الخدمة <span>End of Service Benefit</span></div>
+    <div class="grid">
+      <div class="field">
+        <label>مكافأة نهاية الخدمة (SAR) <span>End of Service Benefit</span></label>
+        <input id="eosb_amount" type="number" step="0.01" placeholder="0.00" oninput="recalc()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Leave Settlement -->
+  <div class="card">
+    <div class="card-title">تسوية الإجازات <span>Leave Settlement</span></div>
+    <div class="grid">
+      <div class="field">
+        <label>رصيد الإجازات (أيام) <span>Leave Balance (Days)</span></label>
+        <input id="leave_days" type="number" step="0.01" placeholder="0.00" oninput="calcLeave()">
+      </div>
+      <div class="field">
+        <label>أساس الاحتساب <span style="font-size:10px;color:var(--text-light);">لا يظهر للموظف</span></label>
+        <input id="leave_basis" type="number" min="1" placeholder="أدخل رقم القسمة" oninput="calcLeave()">
+      </div>
+      <div class="field">
+        <label>أجر اليوم الواحد (SAR) <span style="font-size:10px;color:var(--text-light);">لا يظهر للموظف</span></label>
+        <input id="leave_daily_rate" type="text" readonly style="background:var(--accent-light);color:var(--accent);font-weight:600;cursor:default;" placeholder="0.00">
+      </div>
+      <div class="field">
+        <label>تسوية الإجازات (SAR) <span>Leave Settlement</span></label>
+        <input id="leave_settlement" type="number" step="0.01" placeholder="0.00" oninput="recalc()" style="font-weight:600;">
+      </div>
+    </div>
+    <div id="leave_formula" style="margin-top:10px;font-size:12px;color:var(--text-muted);padding:8px 12px;background:var(--bg);border-radius:var(--radius);display:none;"></div>
+  </div>
+
+  <!-- Additions & Deductions -->
+  <div class="card">
+    <div class="card-title">الإضافات والخصومات <span>Additions & Deductions</span></div>
+    <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">
+      الإضافات / Additions
+    </div>
+    <div class="table-wrap">
+      <table class="items">
+        <thead>
+          <tr>
+            <th style="width:30%">البند / Item</th>
+            <th style="width:18%">المبلغ / Amount (SAR)</th>
+            <th>الوصف / Description</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="additions_body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">إجمالي الإضافات / Total Earnings</td>
+            <td id="total_earnings_display" colspan="2">0.00 SAR</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addRow('additions')">+ إضافة بند / Add Item</button>
+
+    <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin:24px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">
+      الخصومات / Deductions
+    </div>
+    <div class="table-wrap">
+      <table class="items">
+        <thead>
+          <tr>
+            <th style="width:30%">البند / Item</th>
+            <th style="width:18%">المبلغ / Amount (SAR)</th>
+            <th>الوصف / Description</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="deductions_body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">إجمالي الخصومات / Total Deductions</td>
+            <td id="total_deductions_display" colspan="2">0.00 SAR</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addRow('deductions')">+ إضافة بند / Add Item</button>
+  </div>
+
+  <!-- Editable Disclaimer -->
+  <div class="card">
+    <div class="card-title">نص التعهد والإقرار <span>Declaration & Acknowledgment</span></div>
+    <div class="field">
+      <label style="margin-bottom:8px;display:block;">يمكنك تعديل النص أدناه — <span style="color:var(--text-light);">The text below is editable</span></label>
+      <textarea id="disclaimer_ar" style="min-height:120px;font-size:12px;line-height:1.8;direction:rtl;text-align:right;">أقر بتوقيعي على هذا النموذج بأنني قمت بالاطلاع والموافقة على كافة مستحقاتي من الشركة وأنه لا توجد أي مطالبات أخرى لديَّ على الشركة، بحيث تقوم الشركة بتحويل المبالغ المستحقة لي على رقم الحساب الخاص والمعتمد لدى الشركة خلال 15 يوم عمل من تاريخ آخر يوم عمل.
+
+كما أنني أُبرئ الشركة من أي حق مالي ينشأ مستقبلاً بشأن نهاية الخدمة، ولا يحق لي المطالبة مستقبلاً بأي حقوق مالية أو معنوية. كذلك ألتزم بتسليم أي برامج أو مستندات أو متعلقات مرتبطة بالعمل، وكذلك أي أدوات مملوكة للشركة قد تكون سُلِّمت إليَّ بسبب طبيعة العمل.</textarea>
+      <label style="margin-top:12px;margin-bottom:8px;display:block;">النص الإنجليزي — <span style="color:var(--text-light);">English text</span></label>
+      <textarea id="disclaimer_en" style="min-height:120px;font-size:12px;line-height:1.8;direction:ltr;text-align:left;">I acknowledge with my signature on this form that I have reviewed and approved all amounts due to me from the Company and that I have no further claims against the Company. I understand that the Company will transfer the due amounts to my approved account number within fifteen (15) business days from the date of the last working day.
+
+Furthermore, I hereby release the Company from any future financial claims arising in connection with end-of-service benefits, and I waive any right to pursue any financial or moral claims in the future. I also undertake to return any programs, documents, or work-related materials, as well as any company-owned tools that were provided to me during my employment.</textarea>
+    </div>
+  </div>
+
+  <!-- Net Settlement -->
+  <div class="net-box">
+    <div class="label">
+      <strong>صافي المخالصة</strong>
+      Net Settlement
+    </div>
+    <div class="amount" id="net_display">0.00 SAR</div>
+  </div>
+
+
+</div><!-- /container -->
+
+
+<!-- ════════════════════════════════════════
+     PRINT DOCUMENT
+════════════════════════════════════════ -->
+<div id="printDoc" class="print-doc"></div>
+
+
+<script>
+
+/* ── Signature stubs (canvas removed from form) ── */
+function clearSig() {}
+function getSigDataUrl() { return null; }
+
+/* ── Export PDF ── */
+function exportPDF() {
+  const adds       = getRows('additions');
+  const deds       = getRows('deductions');
+  const basic      = parseFloat(document.getElementById('basic_salary').value) || 0;
+  const housing    = parseFloat(document.getElementById('housing').value) || 0;
+  const transport  = parseFloat(document.getElementById('transport').value) || 0;
+  const other      = parseFloat(document.getElementById('other_allow').value) || 0;
+  const food       = parseFloat(document.getElementById('food_allow').value) || 0;
+  const assignment = parseFloat(document.getElementById('assignment_allow').value) || 0;
+  const totalSalary = basic + housing + transport + other + food + assignment;
+  const eosb       = parseFloat(document.getElementById('eosb_amount').value) || 0;
+  const leaveSett  = parseFloat(document.getElementById('leave_settlement').value) || 0;
+  const totalEarnings = adds.reduce((s,r)=>s+r.amount,0) + eosb + leaveSett;
+  const totalDeds  = deds.reduce((s,r)=>s+r.amount,0);
+  const net        = totalEarnings - totalDeds;
+  const today      = new Date().toISOString().slice(0,10);
+  const settlementSel  = document.getElementById('settlement_type');
+  const settlementType = settlementSel.options[settlementSel.selectedIndex].text;
+  const companyName    = document.getElementById('company_name').value.trim();
+  const companyAddress = document.getElementById('company_address').value.trim();
+  const companyCR      = document.getElementById('company_cr').value.trim();
+  const companyPhone   = document.getElementById('company_phone').value.trim();
+  const disclaimerAr   = document.getElementById('disclaimer_ar').value.trim();
+  const disclaimerEn   = document.getElementById('disclaimer_en').value.trim();
+
+  const salaryRows = [
+    basic>0?`<tr><td>الراتب الأساسي</td><td>${basic.toFixed(2)}</td></tr>`:'',
+    housing>0?`<tr><td>بدل السكن</td><td>${housing.toFixed(2)}</td></tr>`:'',
+    transport>0?`<tr><td>بدل المواصلات</td><td>${transport.toFixed(2)}</td></tr>`:'',
+    food>0?`<tr><td>بدل الإعاشة</td><td>${food.toFixed(2)}</td></tr>`:'',
+    assignment>0?`<tr><td>بدل التكليف</td><td>${assignment.toFixed(2)}</td></tr>`:'',
+    other>0?`<tr><td>بدلات أخرى</td><td>${other.toFixed(2)}</td></tr>`:'',
+  ].join('');
+
+  const addRows = adds.filter(r=>r.name||r.amount>0).map(r=>`<tr><td>${r.name}</td><td>${r.amount.toFixed(2)}</td><td>${r.desc}</td></tr>`).join('');
+  const dedRows = deds.filter(r=>r.name||r.amount>0).map(r=>`<tr><td>${r.name}</td><td>${r.amount.toFixed(2)}</td><td>${r.desc}</td></tr>`).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مخالصة نهاية الخدمة — ${v('emp_name')}</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+@page{size:A4;margin:0;}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9.5pt;color:#1a1916;background:white;width:210mm;min-height:297mm;padding:0;}
+.header{background:#2c5282;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.header-title{font-size:16pt;font-weight:700;letter-spacing:0.02em;}
+.header-sub{font-size:8pt;opacity:.7;margin-top:3px;letter-spacing:.06em;}
+.header-co{text-align:left;font-size:10pt;font-weight:600;}
+.header-co small{display:block;font-size:8pt;opacity:.65;margin-top:2px;}
+.body{padding:14px 20px;}
+.section{margin-bottom:10px;}
+.section-title{background:#ebf0f8;color:#2c5282;font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:5px 10px;border-right:3px solid #2c5282;margin-bottom:0;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e2dfd6;border-top:none;}
+.info-row{display:flex;padding:5px 10px;border-bottom:1px solid #f0ede6;font-size:8.5pt;}
+.info-key{color:#6b6860;min-width:140px;font-size:8pt;}
+table{width:100%;border-collapse:collapse;font-size:8.5pt;}
+thead th{background:#ebf0f8;color:#2c5282;font-weight:600;padding:5px 8px;border:1px solid #d4dce8;text-align:right;}
+td{padding:5px 8px;border:1px solid #e2dfd6;}
+tfoot td{font-weight:700;background:#f0f4fa;}
+.net-box{background:#2c5282;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;border-radius:8px;border:3px solid #1e3a5f;}
+.net-lbl{font-size:12pt;font-weight:700;letter-spacing:0.02em;}
+.net-amt{font-size:20pt;font-weight:600;letter-spacing:-0.5px;}
+.disclaimer{background:#fffbeb;border:1px solid #fbbf24;border-radius:6px;padding:10px 14px;font-size:7.5pt;line-height:1.8;color:#444;margin-bottom:10px;}
+.disclaimer-title{font-size:7.5pt;font-weight:700;color:#92400e;margin-bottom:6px;text-transform:uppercase;}
+.sig-section{margin-top:14px;padding-top:12px;border-top:1px solid #e2dfd6;display:flex;justify-content:space-between;gap:20px;}
+.sig-block{flex:1;}
+.sig-label{font-size:8pt;color:#6b6860;margin-bottom:6px;}
+.sig-box{border:1.5px solid #c8d4e8;border-radius:4px;height:90px;background:#fafeff;margin-top:4px;}
+.sig-date{font-size:7.5pt;color:#6b6860;margin-top:8px;padding-top:6px;border-top:1px solid #e2dfd6;display:flex;justify-content:space-between;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-title">${settlementType}</div>
+    <div class="header-sub">END OF SERVICE SETTLEMENT · ${today}</div>
+  </div>
+  <div class="header-co" style="display:flex;align-items:center;gap:10px;">
+    <div style="text-align:left;">
+      ${companyName || ''}
+      <small>${companyAddress || ''}${companyCR?' · س.ت: '+companyCR:''}${companyPhone?' · '+companyPhone:''}</small>
+    </div>
+    ${logoDataUrl ? '<img src="' + logoDataUrl + '" style="height:60px;width:60px;object-fit:contain;border-radius:8px;background:white;padding:4px;flex-shrink:0;">' : ''}
+  </div>
+</div>
+
+<div class="body">
+
+<div class="section">
+  <div class="section-title">بيانات الموظف — Employee Information</div>
+  <div class="info-grid">
+    <div class="info-row"><span class="info-key">رقم الموظف</span><span>${v('emp_id')}</span></div>
+    <div class="info-row"><span class="info-key">اسم الموظف</span><span>${v('emp_name')}</span></div>
+    <div class="info-row"><span class="info-key">المسمى الوظيفي</span><span>${v('job_title')}</span></div>
+    <div class="info-row"><span class="info-key">القسم</span><span>${v('dept')}</span></div>
+    <div class="info-row"><span class="info-key">الموقع</span><span>${v('location')}</span></div>
+    <div class="info-row"><span class="info-key">الهوية / الإقامة</span><span>${v('national_id')}</span></div>
+    <div class="info-row"><span class="info-key">تاريخ الالتحاق</span><span>${v('join_date')}</span></div>
+    <div class="info-row"><span class="info-key">آخر يوم عمل</span><span>${v('last_day')}</span></div>
+    <div class="info-row"><span class="info-key">مدة الخدمة</span><span>${calcExp()}</span></div>
+    <div class="info-row"><span class="info-key">سبب الإنهاء</span><span>${v('end_reason')}</span></div>
+    <div class="info-row"><span class="info-key">اسم البنك</span><span>${v('bank_name')}</span></div>
+    <div class="info-row"><span class="info-key">الإيبان</span><span>${v('iban')}</span></div>
+    <div class="info-row"><span class="info-key">طريقة الدفع</span><span>${v('payment_type')}</span></div>
+    <div class="info-row"><span class="info-key">أيام العمل</span><span>0</span></div>
+  </div>
+</div>
+
+${salaryRows ? `
+<div class="section">
+  <div class="section-title">معلومات الراتب — Salary Info</div>
+  <table><thead><tr><th>البند</th><th>المبلغ (SAR)</th></tr></thead>
+  <tbody>${salaryRows}</tbody>
+  <tfoot><tr><td>إجمالي الراتب</td><td>${totalSalary.toFixed(2)}</td></tr></tfoot>
+  </table>
+</div>` : ''}
+
+${(eosb>0||leaveSett>0)?`
+<div class="section">
+  <div class="section-title">مكافأة نهاية الخدمة وتسوية الإجازات</div>
+  <table><thead><tr><th>البند</th><th>المبلغ (SAR)</th></tr></thead><tbody>
+  ${eosb>0?`<tr><td>مكافأة نهاية الخدمة</td><td>${eosb.toFixed(2)}</td></tr>`:''}
+  ${leaveSett>0?`<tr><td>تسوية الإجازات</td><td>${leaveSett.toFixed(2)}</td></tr>`:''}
+  </tbody></table>
+</div>`:''}
+
+${addRows?`
+<div class="section">
+  <div class="section-title">الإضافات — Additions</div>
+  <table><thead><tr><th>البند</th><th>المبلغ</th><th>الوصف</th></tr></thead>
+  <tbody>${addRows}</tbody>
+  <tfoot><tr><td colspan="2">إجمالي الإضافات</td><td>${totalEarnings.toFixed(2)} SAR</td></tr></tfoot>
+  </table>
+</div>`:''}
+
+${dedRows?`
+<div class="section">
+  <div class="section-title">الخصومات — Deductions</div>
+  <table><thead><tr><th>البند</th><th>المبلغ</th><th>الوصف</th></tr></thead>
+  <tbody>${dedRows}</tbody>
+  <tfoot><tr><td colspan="2">إجمالي الخصومات</td><td>${totalDeds.toFixed(2)} SAR</td></tr></tfoot>
+  </table>
+</div>`:''}
+
+<div style="page-break-before:always;padding-top:20px;">
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #2c5282;">
+  <div style="display:flex;gap:24px;align-items:baseline;">
+    <div style="font-size:9pt;"><span style="color:#6b6860;font-size:8pt;display:block;margin-bottom:2px;">رقم الموظف</span><strong>${v('emp_id')}</strong></div>
+    <div style="font-size:9pt;"><span style="color:#6b6860;font-size:8pt;display:block;margin-bottom:2px;">اسم الموظف</span><strong>${v('emp_name')}</strong></div>
+    <div style="font-size:9pt;"><span style="color:#6b6860;font-size:8pt;display:block;margin-bottom:2px;">آخر يوم عمل</span><strong>${v('last_day')}</strong></div>
+  </div>
+  <div style="font-size:9pt;font-weight:600;color:#2c5282;">${companyName || ''}</div>
+</div>
+
+<div class="net-box">
+  <span class="net-lbl">صافي المخالصة — Net Settlement</span>
+  <span class="net-amt">${net.toFixed(2)} SAR</span>
+</div>
+
+<div class="disclaimer">
+  <div class="disclaimer-title">⚖ إقرار وتعهد — Declaration & Acknowledgment</div>
+  <p style="direction:rtl;text-align:right;margin-bottom:6px;">${disclaimerAr.replace(/\n/g,'<br>')}</p>
+  <p style="direction:ltr;text-align:left;">${disclaimerEn.replace(/\n/g,'<br>')}</p>
+</div>
+
+<div class="sig-section" style="margin-top:20px;gap:30px;">
+  <div class="sig-block">
+    <div class="sig-label" style="font-size:9pt;font-weight:600;color:#1a1916;margin-bottom:8px;">توقيع الموظف / Employee Signature</div>
+    <div class="sig-box" style="height:110px;"></div>
+    <div class="sig-date" style="margin-top:10px;">التاريخ / Date: ___________________________</div>
+  </div>
+  <div class="sig-block">
+    <div class="sig-label" style="font-size:9pt;font-weight:600;color:#1a1916;margin-bottom:8px;">توقيع صاحب العمل / Employer Signature</div>
+    <div class="sig-box" style="height:110px;"></div>
+    <div class="sig-date" style="margin-top:10px;">التاريخ / Date: ___________________________</div>
+  </div>
+</div>
+
+</div>
+</body></html>`;
+
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:210mm;border:none;';
+  document.body.appendChild(iframe);
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(html);
+  iframe.contentDocument.close();
+  iframe.contentWindow.focus();
+  setTimeout(()=>{
+    iframe.contentWindow.print();
+    setTimeout(()=>document.body.removeChild(iframe), 2000);
+  }, 600);
+}
+
+/* ── Code Editor ── */
+function openCodeEditor() {
+  const overlay = document.createElement('div');
+  overlay.id = 'code-editor-overlay';
+  overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;display:flex;flex-direction:column;';
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'background:#1e1e1e;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333;flex-shrink:0;';
+  bar.innerHTML = `
+    <span style="color:#ccc;font-size:13px;font-family:monospace;">⌨ تعديل الكود / Code Editor — final_settlement.html</span>
+    <div style="display:flex;gap:8px;">
+      <button onclick="applyCodeEdit()" style="font-size:12px;padding:6px 16px;background:#2c5282;color:white;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">✔ تطبيق / Apply</button>
+      <button onclick="downloadEditedCode()" style="font-size:12px;padding:6px 16px;background:#276749;color:white;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">⬇ تحميل / Download</button>
+      <button onclick="document.getElementById('code-editor-overlay').remove()" style="font-size:12px;padding:6px 14px;background:#555;color:white;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">✕ إغلاق</button>
+    </div>`;
+
+  const textarea = document.createElement('textarea');
+  textarea.id = 'code-editor-area';
+  textarea.value = document.documentElement.outerHTML;
+  textarea.style.cssText = 'flex:1;width:100%;background:#1e1e1e;color:#d4d4d4;font-family:monospace;font-size:13px;line-height:1.6;padding:16px 20px;border:none;outline:none;resize:none;tab-size:2;';
+  textarea.spellcheck = false;
+
+  // Tab support
+  textarea.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = textarea.selectionStart;
+      textarea.value = textarea.value.slice(0, s) + '  ' + textarea.value.slice(textarea.selectionEnd);
+      textarea.selectionStart = textarea.selectionEnd = s + 2;
+    }
+  });
+
+  overlay.appendChild(bar);
+  overlay.appendChild(textarea);
+  document.body.appendChild(overlay);
+}
+
+function applyCodeEdit() {
+  const code = document.getElementById('code-editor-area').value;
+  document.open(); document.write(code); document.close();
+}
+
+function downloadEditedCode() {
+  const code = document.getElementById('code-editor-area').value;
+  const blob = new Blob([code], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'final_settlement_edited.html';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+/* ── Logo ── */
+let logoDataUrl = '';
+function loadLogo(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    logoDataUrl = ev.target.result;
+    const prev = document.getElementById('logoPrev');
+    prev.innerHTML = `<img src="${logoDataUrl}" alt="logo">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ── Add/Remove rows ── */
+function addRow(type) {
+  const tbody = document.getElementById(type + '_body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input placeholder="اسم البند / Item name"></td>
+    <td><input type="number" step="0.01" placeholder="0.00" oninput="recalc()"></td>
+    <td><input placeholder="وصف / Description"></td>
+    <td><button class="remove-btn" onclick="this.closest('tr').remove();recalc()">×</button></td>`;
+  tbody.appendChild(tr);
+}
+
+/* ── Read rows ── */
+function getRows(type) {
+  return [...document.querySelectorAll('#' + type + '_body tr')].map(tr => {
+    const inp = tr.querySelectorAll('input');
+    return {
+      name: inp[0]?.value || '',
+      amount: parseFloat(inp[1]?.value) || 0,
+      desc: inp[2]?.value || ''
+    };
+  });
+}
+
+/* ── Recalc ── */
+function recalc() {
+  const basic      = parseFloat(document.getElementById('basic_salary').value) || 0;
+  const housing    = parseFloat(document.getElementById('housing').value) || 0;
+  const transport  = parseFloat(document.getElementById('transport').value) || 0;
+  const other      = parseFloat(document.getElementById('other_allow').value) || 0;
+  const food       = parseFloat(document.getElementById('food_allow').value) || 0;
+  const assignment = parseFloat(document.getElementById('assignment_allow').value) || 0;
+  const totalSalary = basic + housing + transport + other + food + assignment;
+  document.getElementById('total_salary_display').value = totalSalary.toFixed(2) + ' SAR';
+
+  const adds = getRows('additions').reduce((s,r) => s + r.amount, 0);
+  const deds = getRows('deductions').reduce((s,r) => s + r.amount, 0);
+  const eosb = parseFloat(document.getElementById('eosb_amount').value) || 0;
+  const leaveSett = parseFloat(document.getElementById('leave_settlement').value) || 0;
+  const totalEarnings = adds + eosb + leaveSett;
+  const net = totalEarnings - deds;
+  document.getElementById('total_earnings_display').textContent = adds.toFixed(2) + ' SAR';
+  document.getElementById('total_deductions_display').textContent = deds.toFixed(2) + ' SAR';
+  document.getElementById('net_display').textContent = net.toFixed(2) + ' SAR';
+}
+
+/* ── Leave Settlement Calculator ── */
+function calcLeave() {
+  const basic      = parseFloat(document.getElementById('basic_salary').value) || 0;
+  const housing    = parseFloat(document.getElementById('housing').value) || 0;
+  const transport  = parseFloat(document.getElementById('transport').value) || 0;
+  const other      = parseFloat(document.getElementById('other_allow').value) || 0;
+  const food       = parseFloat(document.getElementById('food_allow').value) || 0;
+  const assignment = parseFloat(document.getElementById('assignment_allow').value) || 0;
+  const totalSal   = basic + housing + transport + other + food + assignment;
+  const days       = parseFloat(document.getElementById('leave_days').value) || 0;
+  const basis      = parseFloat(document.getElementById('leave_basis').value) || 0;
+  const formulaEl  = document.getElementById('leave_formula');
+
+  // إذا أي قيمة ناقصة — صفّر كل شيء فوراً
+  if (totalSal <= 0 || days <= 0 || basis <= 0) {
+    document.getElementById('leave_daily_rate').value = '';
+    document.getElementById('leave_settlement').value = '';
+    formulaEl.style.display = 'none';
+    recalc();
+    return;
+  }
+
+  const dailyRate  = totalSal / basis;
+  const settlement = dailyRate * days;
+
+  document.getElementById('leave_daily_rate').value = dailyRate.toFixed(2) + ' SAR';
+  document.getElementById('leave_settlement').value = settlement.toFixed(2);
+  formulaEl.textContent = `المعادلة: (${totalSal.toFixed(2)} ÷ ${basis}) × ${days} يوم = ${settlement.toFixed(2)} SAR`;
+  formulaEl.style.display = 'block';
+  recalc();
+}
+
+
+function v(id) { return document.getElementById(id).value || '—'; }
+
+function calcExp() {
+  const jVal = document.getElementById('join_date').value;
+  const lVal = document.getElementById('last_day').value;
+  if (!jVal || !lVal) return '—';
+
+  const j = new Date(jVal);
+  const l = new Date(lVal);
+  if (l < j) return '—';
+
+  // إجمالي الأيام شامل يوم الانضمام ويوم الانتهاء
+  const totalDays = Math.round((l - j) / 86400000) + 1;
+
+  // احتساب السنوات والشهور والأيام بدقة تاريخية
+  let sy = j.getFullYear(), sm = j.getMonth(), sd = j.getDate();
+  let ey = l.getFullYear(), em = l.getMonth(), ed = l.getDate();
+
+  let years  = ey - sy;
+  let months = em - sm;
+  let days   = ed - sd + 1; // +1 لاحتساب يوم الانتهاء
+
+  if (days <= 0) {
+    months -= 1;
+    // أيام الشهر السابق
+    const prevMonth = new Date(ey, em, 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const yStr = years  > 0 ? `${years} سنة`  : '';
+  const mStr = months > 0 ? `${months} شهر` : '';
+  const dStr = days   > 0 ? `${days} يوم`   : '';
+
+  const parts = [yStr, mStr, dStr].filter(Boolean).join(' و ');
+  return `${totalDays} يوم إجمالاً (${parts})`;
+}
+
+function updateDuration() {
+  const result = calcExp();
+  const box = document.getElementById('duration_display');
+  const txt = document.getElementById('duration_text');
+  if (result && result !== '—') {
+    txt.textContent = result;
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function doPrint() {  const adds = getRows('additions');
+  const deds = getRows('deductions');
+  const basic       = parseFloat(document.getElementById('basic_salary').value) || 0;
+  const housing     = parseFloat(document.getElementById('housing').value) || 0;
+  const transport   = parseFloat(document.getElementById('transport').value) || 0;
+  const other       = parseFloat(document.getElementById('other_allow').value) || 0;
+  const food        = parseFloat(document.getElementById('food_allow').value) || 0;
+  const assignment  = parseFloat(document.getElementById('assignment_allow').value) || 0;
+  const totalSalary = basic + housing + transport + other + food + assignment;
+
+  const salaryRows = [
+    basic      > 0 ? `<tr><td>Basic Salary — الراتب الأساسي</td><td style="text-align:right;">${basic.toFixed(2)}</td></tr>` : '',
+    housing    > 0 ? `<tr><td>Housing Allowance — بدل السكن</td><td style="text-align:right;">${housing.toFixed(2)}</td></tr>` : '',
+    transport  > 0 ? `<tr><td>Transportation Allowance — بدل المواصلات</td><td style="text-align:right;">${transport.toFixed(2)}</td></tr>` : '',
+    food       > 0 ? `<tr><td>Food Allowance — بدل الإعاشة</td><td style="text-align:right;">${food.toFixed(2)}</td></tr>` : '',
+    assignment > 0 ? `<tr><td>Assignment Allowance — بدل التكليف</td><td style="text-align:right;">${assignment.toFixed(2)}</td></tr>` : '',
+    other      > 0 ? `<tr><td>Other Allowances — بدلات أخرى</td><td style="text-align:right;">${other.toFixed(2)}</td></tr>` : '',
+  ].join('');
+
+  const eosb        = parseFloat(document.getElementById('eosb_amount').value) || 0;
+  const leaveSett   = parseFloat(document.getElementById('leave_settlement').value) || 0;
+  const totalEarnings = adds.reduce((s,r)=>s+r.amount,0) + eosb + leaveSett;
+  const totalDeds = deds.reduce((s,r)=>s+r.amount,0);
+  const net = totalEarnings - totalDeds;
+  const companyName    = document.getElementById('company_name').value.trim();
+  const companyAddress = document.getElementById('company_address').value.trim();
+  const companyCR      = document.getElementById('company_cr').value.trim();
+  const companyPhone   = document.getElementById('company_phone').value.trim();
+  const companyEmail   = document.getElementById('company_email').value.trim();
+  const companyWebsite = document.getElementById('company_website').value.trim();
+  const today = new Date().toISOString().slice(0,10);
+  const notesVal = '';
+
+  const logoHtml = logoDataUrl
+    ? `<img src="${logoDataUrl}" style="height:70px;max-width:200px;object-fit:contain;">`
+    : `<div style="font-size:18px;font-weight:700;color:#2c5282;">${v('emp_name').split(' ')[0] || 'Company'}</div>`;
+
+  const addRows = adds.map(r =>
+    `<tr><td>${r.name}</td><td style="text-align:right;">${r.amount.toFixed(2)}</td><td>${r.desc}</td></tr>`
+  ).join('');
+
+  const dedRows = deds.map(r =>
+    `<tr><td>${r.name}</td><td style="text-align:right;">${r.amount.toFixed(2)}</td><td>${r.desc}</td></tr>`
+  ).join('');
+
+  const sigDataUrl = null;
+  const sigHtml = '<div class="sig-line"></div>';
+
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Final Settlement</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  @page{size:A4;margin:12mm 15mm;margin-top:8mm;}
+  @page :first{margin-top:8mm;}
+  body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;font-size:10pt;color:#1a1916;padding:0;}
+  .doc-header{background:#2c5282;margin:-1px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .doc-header-left{display:flex;align-items:center;gap:12px;}
+  .doc-title{font-size:14pt;font-weight:700;color:white;letter-spacing:0.02em;text-transform:uppercase;}
+  .doc-subtitle{font-size:9pt;color:rgba(255,255,255,0.7);margin-top:2px;}
+  .meta{font-size:8pt;color:#9c9a94;text-align:left;direction:ltr;}
+  .info-section{margin-bottom:18px;}
+  .section-label{font-size:8pt;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#6b6860;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #e2dfd6;}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;}
+  .info-row{display:flex;gap:8px;padding:3px 0;font-size:9.5pt;}
+  .info-key{color:#6b6860;min-width:170px;flex-shrink:0;}
+  table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:9.5pt;}
+  thead th{background:#f0f4fa;color:#2c5282;font-weight:600;padding:7px 10px;border:1px solid #d4dce8;text-align:right;font-size:9pt;}
+  td{padding:6px 10px;border:1px solid #e2dfd6;}
+  tfoot td{font-weight:700;background:#f7f6f2;color:#1a1916;}
+  .net-row{background:#2c5282!important;color:white!important;font-size:11pt;}
+  .net-row td{color:white!important;border-color:#2c5282;}
+  .disclaimer{margin-top:14px;padding:14px 16px;border:1px solid #fbbf24;border-radius:6px;background:#fffbeb;font-size:8pt;line-height:1.75;color:#444;}
+  .disclaimer-title{font-size:8pt;font-weight:700;color:#92400e;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+  .disclaimer p{margin-bottom:10px;}
+  .disclaimer p:last-child{margin-bottom:0;}
+  .disclaimer .ar{text-align:right;direction:rtl;}
+  .disclaimer .en{text-align:left;direction:ltr;}
+  .notes-section{margin-top:18px;margin-bottom:18px;}
+  .notes-box{background:#fafaf8;border:1px solid #e2dfd6;border-radius:6px;padding:12px 14px;font-size:9.5pt;line-height:1.75;color:#1a1916;white-space:pre-wrap;min-height:40px;}
+  .sig-area{margin-top:28px;display:flex;justify-content:space-between;font-size:9.5pt;padding-top:14px;border-top:1px solid #e2dfd6;}
+  .sig-block{display:flex;flex-direction:column;gap:6px;}
+  .sig-line{border-bottom:1px solid #333;width:200px;margin-top:24px;}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-left">
+    ${logoDataUrl ? `<img src="${logoDataUrl}" style="height:40px;width:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,0.9);padding:3px;flex-shrink:0;">` : ''}
+    <div>
+      <div class="doc-title">FINAL SETTLEMENT — مخالصة نهاية الخدمة</div>
+      <div class="doc-subtitle">${companyName || ''}${companyAddress ? ' · ' + companyAddress : ''}</div>
+    </div>
+  </div>
+  <div style="font-size:8pt;color:rgba(255,255,255,0.65);direction:ltr;text-align:right;">${today}</div>
+</div>
+
+<div class="info-section">
+  <div class="section-label">Employee Information — بيانات الموظف</div>
+  <div class="info-grid">
+    <div class="info-row"><span class="info-key">Employee ID — رقم الموظف</span><span>: ${v('emp_id')}</span></div>
+    <div class="info-row"><span class="info-key">Employee Name — اسم الموظف</span><span>: ${v('emp_name')}</span></div>
+    <div class="info-row"><span class="info-key">Job Title — المسمى الوظيفي</span><span>: ${v('job_title')}</span></div>
+    <div class="info-row"><span class="info-key">Department — القسم</span><span>: ${v('dept')}</span></div>
+    <div class="info-row"><span class="info-key">Location — الموقع</span><span>: ${v('location')}</span></div>
+    <div class="info-row"><span class="info-key">National ID / Iqama — الهوية / الإقامة</span><span>: ${v('national_id')}</span></div>
+    <div class="info-row"><span class="info-key">Joining Date — تاريخ الالتحاق</span><span>: ${v('join_date')}</span></div>
+    <div class="info-row"><span class="info-key">Last Working Day — آخر يوم عمل</span><span>: ${v('last_day')}</span></div>
+    <div class="info-row"><span class="info-key">Working Experience — مدة الخدمة</span><span>: ${calcExp()}</span></div>
+    <div class="info-row"><span class="info-key">End of Service Reason</span><span>: ${v('end_reason')}</span></div>
+    <div class="info-row"><span class="info-key">Secondary Reason</span><span>: ${v('end_reason2')}</span></div>
+    <div class="info-row"><span class="info-key">Working Days — أيام العمل</span><span>: 0</span></div>
+    <div class="info-row"><span class="info-key">Payment Type — طريقة الدفع</span><span>: ${v('payment_type')}</span></div>
+    <div class="info-row"><span class="info-key">Bank Name — اسم البنك</span><span>: ${v('bank_name')}</span></div>
+    <div class="info-row"><span class="info-key">IBAN — إيبان</span><span>: ${v('iban')}</span></div>
+  </div>
+</div>
+
+<div class="info-section">
+  <div class="section-label">Salary Info — معلومات الراتب</div>
+  <table>
+    <thead><tr><th>Item — البند</th><th>Company Contribution — مساهمة الشركة</th></tr></thead>
+    <tbody>${salaryRows}</tbody>
+    <tfoot><tr><td>Total Salary — إجمالي الراتب</td><td style="text-align:right;">${totalSalary.toFixed(2)} SAR</td></tr></tfoot>
+  </table>
+</div>
+
+${eosb > 0 ? `
+<div class="section-card">
+  <div class="section-header">مكافأة نهاية الخدمة <span>End of Service Benefit</span></div>
+  <table>
+    <thead><tr><th>Item — البند</th><th>Amount — المبلغ</th></tr></thead>
+    <tbody><tr><td>End of Service Benefit — مكافأة نهاية الخدمة</td><td style="text-align:right;">${eosb.toFixed(2)} SAR</td></tr></tbody>
+  </table>
+</div>` : ''}
+
+${leaveSett > 0 ? `
+<div class="section-card">
+  <div class="section-header">تسوية الإجازات <span>Leave Settlement</span></div>
+  <table>
+    <thead><tr><th>Item — البند</th><th>Amount — المبلغ</th></tr></thead>
+    <tbody>
+      <tr><td>Leave Balance — رصيد الإجازات</td><td style="text-align:right;">${document.getElementById('leave_days').value || '—'} يوم / Days</td></tr>
+      <tr><td>Leave Settlement Value — قيمة تسوية الإجازات</td><td style="text-align:right;">${leaveSett.toFixed(2)} SAR</td></tr>
+    </tbody>
+  </table>
+</div>` : ''}
+
+<div class="section-card">
+  <div class="section-header">الإضافات <span>Additions</span></div>
+  <table>
+    <thead><tr><th>Additions — الإضافات</th><th>Amount — المبلغ</th><th>Description — الوصف</th></tr></thead>
+    <tbody>${addRows}</tbody>
+    <tfoot><tr><td><strong>Total Earnings — إجمالي الإضافات</strong></td><td style="text-align:right;"><strong>${totalEarnings.toFixed(2)}</strong></td><td></td></tr></tfoot>
+  </table>
+</div>
+
+<div class="section-card">
+  <div class="section-header">الخصومات <span>Deductions</span></div>
+  <table>
+    <thead><tr><th>Deductions — الخصومات</th><th>Amount — المبلغ</th><th>Description — الوصف</th></tr></thead>
+    <tbody>${dedRows}</tbody>
+    <tfoot><tr><td><strong>Total Deductions — إجمالي الخصومات</strong></td><td style="text-align:right;"><strong>${totalDeds.toFixed(2)}</strong></td><td></td></tr></tfoot>
+  </table>
+</div>
+
+<div class="net-box-print">
+  <div class="lbl">صافي المخالصة — Net Settlement</div>
+  <div class="amt">${net.toFixed(2)} SAR</div>
+</div>
+
+
+
+<div class="disclaimer">
+  <div class="disclaimer-title">⚖ إقرار وتعهد — Declaration & Acknowledgment</div>
+  <p class="ar" style="white-space:pre-wrap;">${document.getElementById('disclaimer_ar').value.trim()}</p>
+  <p class="en" style="white-space:pre-wrap;margin-top:10px;">${document.getElementById('disclaimer_en').value.trim()}</p>
+</div>
+
+<div class="sig-area">
+  <div class="sig-block" style="direction:rtl;">
+    <div style="font-size:9pt;color:#6b6860;margin-bottom:6px;">توقيع الموظف / Employee Signature :</div>
+    ${sigDataUrl
+      ? `<img src="${sigDataUrl}" style="height:55px;max-width:200px;object-fit:contain;display:block;border-bottom:1px solid #333;">
+         <div style="font-size:8pt;color:#6b6860;margin-top:4px;">تاريخ التوقيع: ${today}</div>`
+      : `<div style="width:200px;border-bottom:1.5px solid #333;margin-top:36px;"></div>`
+    }
+  </div>
+  <div class="sig-block" style="direction:rtl;text-align:left;">
+    <div style="font-size:9pt;color:#6b6860;margin-bottom:6px;text-align:left;">توقيع صاحب العمل / Employer Signature :</div>
+    <div style="width:200px;border-bottom:1.5px solid #333;margin-top:36px;"></div>
+  </div>
+</div>
+
+</body>
+</html>`;
+
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:210mm;height:297mm;border:none;';
+  document.body.appendChild(iframe);
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(html);
+  iframe.contentDocument.close();
+  iframe.contentWindow.focus();
+  setTimeout(() => {
+    iframe.contentWindow.print();
+    setTimeout(() => document.body.removeChild(iframe), 2000);
+  }, 600);
+}
+
+/* ── Seed default data ── */
+(function seed() {
+  addRow('additions');
+  addRow('deductions');
+  recalc();
+})();
+</script>
+</body>
+</html>
